@@ -1,0 +1,571 @@
+{
+  "name": "denmark-electric-cars",
+  "title": "Electric Share of New Cars in Denmark",
+  "description": "New cars registered in Denmark by fuel, for households and companies, monthly since 2018 and by municipality. In 2026, 96% of the new cars households got were electric; in 2018 it was under 1%.",
+  "keywords": [
+    "electric cars denmark",
+    "ev share new cars",
+    "electric vehicle sales",
+    "new car registrations",
+    "danish car market",
+    "petrol diesel cars",
+    "ev adoption",
+    "statistics denmark"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Denmark, StatBank table BIL53, new registration of motor vehicles",
+      "path": "https://www.statbank.dk/BIL53"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "minRows": 321,
+      "resources": {
+        "data/monthly.csv": {
+          "minRows": 321,
+          "key": [
+            "month",
+            "buyer"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "month"
+        },
+        "data/yearly.csv": {
+          "minRows": 27,
+          "key": [
+            "year",
+            "buyer"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year",
+          "maxLagDays": 420
+        },
+        "data/municipalities.csv": {
+          "minRows": 891,
+          "key": [
+            "year",
+            "municipality_code"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year",
+          "maxLagDays": 420
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "New cars by fuel and buyer, monthly since 2018",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month, such as 2026-11.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "buyer",
+            "type": "string",
+            "description": "Who uses the car: households, companies (public bodies included), or all.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "all",
+                "households",
+                "companies"
+              ]
+            }
+          },
+          {
+            "name": "new_cars",
+            "type": "integer",
+            "description": "New passenger cars registered."
+          },
+          {
+            "name": "electric",
+            "type": "integer",
+            "description": "Battery electric cars."
+          },
+          {
+            "name": "plug_in_hybrid",
+            "type": "integer",
+            "description": "Plug-in hybrids: cars with an engine and a battery you can charge."
+          },
+          {
+            "name": "petrol",
+            "type": "integer",
+            "description": "Petrol cars."
+          },
+          {
+            "name": "diesel",
+            "type": "integer",
+            "description": "Diesel cars."
+          },
+          {
+            "name": "other",
+            "type": "integer",
+            "description": "Everything else, mostly hydrogen."
+          },
+          {
+            "name": "electric_share_percent",
+            "type": "number",
+            "description": "Electric cars as a percent of all new cars."
+          }
+        ],
+        "primaryKey": [
+          "month",
+          "buyer"
+        ]
+      }
+    },
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "New cars by fuel and buyer, yearly since 2018",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The newest may be part of a year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "months_covered",
+            "type": "integer",
+            "description": "How many months of the year are in the figure. 12 for a full year."
+          },
+          {
+            "name": "buyer",
+            "type": "string",
+            "description": "Who uses the car: households, companies (public bodies included), or all.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "all",
+                "households",
+                "companies"
+              ]
+            }
+          },
+          {
+            "name": "new_cars",
+            "type": "integer",
+            "description": "New passenger cars registered."
+          },
+          {
+            "name": "electric",
+            "type": "integer",
+            "description": "Battery electric cars."
+          },
+          {
+            "name": "plug_in_hybrid",
+            "type": "integer",
+            "description": "Plug-in hybrids: cars with an engine and a battery you can charge."
+          },
+          {
+            "name": "petrol",
+            "type": "integer",
+            "description": "Petrol cars."
+          },
+          {
+            "name": "diesel",
+            "type": "integer",
+            "description": "Diesel cars."
+          },
+          {
+            "name": "other",
+            "type": "integer",
+            "description": "Everything else, mostly hydrogen."
+          },
+          {
+            "name": "electric_share_percent",
+            "type": "number",
+            "description": "Electric cars as a percent of all new cars."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "buyer"
+        ]
+      }
+    },
+    {
+      "path": "data/municipalities.csv",
+      "name": "municipalities",
+      "title": "New cars and electric cars in each Danish municipality, yearly since 2018",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The newest may be part of a year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "months_covered",
+            "type": "integer",
+            "description": "How many months of the year are in the figure. 12 for a full year."
+          },
+          {
+            "name": "municipality_code",
+            "type": "string",
+            "description": "Official three-digit municipality code.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "municipality",
+            "type": "string",
+            "description": "Municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "new_cars",
+            "type": "integer",
+            "description": "New cars registered, households and companies together."
+          },
+          {
+            "name": "electric",
+            "type": "integer",
+            "description": "Electric cars among them."
+          },
+          {
+            "name": "electric_share_percent",
+            "type": "number",
+            "description": "Electric cars as a percent of new cars. Blank where no car was registered."
+          },
+          {
+            "name": "household_new_cars",
+            "type": "integer",
+            "description": "New cars used by households."
+          },
+          {
+            "name": "household_electric",
+            "type": "integer",
+            "description": "Electric cars among them."
+          },
+          {
+            "name": "household_electric_share_percent",
+            "type": "number",
+            "description": "Electric cars as a percent of new household cars. Blank where no car was registered."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "municipality_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "electric-share",
+      "title": "96% of the new cars Danish households got in 2026 were electric. In 2018 it was under 1%",
+      "description": "Electric cars as a share of new cars each month. For companies it was 58% in 2026. The figures for 2026 run to November. The labels show November alone.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.buyer !== 'all'"
+          },
+          {
+            "calculate": "isDate(datum.month) || isNumber(datum.month) ? toDate(datum.month) : toDate(slice(datum.month, 0, 7) + '-01')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcyear(datum.d) + utcmonth(datum.d) / 12",
+            "as": "t"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%B %Y')",
+            "as": "ym"
+          },
+          {
+            "calculate": "toNumber(datum.electric_share_percent)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.buyer === 'households' ? 'Households' : 'Companies'",
+            "as": "who"
+          },
+          {
+            "calculate": "datum.who + ' ' + format(datum.v, '.0f') + '%'",
+            "as": "lab"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "t",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "values": [
+                2018,
+                2019,
+                2020,
+                2021,
+                2022,
+                2023,
+                2024,
+                2025,
+                2026,
+                2027
+              ],
+              "grid": false
+            },
+            "scale": {
+              "nice": false,
+              "zero": false,
+              "domainMin": 2018,
+              "domainMax": 2028.4
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Electric cars, % of new cars",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            }
+          },
+          "color": {
+            "field": "who",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Households",
+                "Companies"
+              ],
+              "range": [
+                "#2563eb",
+                "#8b919d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "opacity": 0.001
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "ym",
+                  "title": "Month"
+                },
+                {
+                  "field": "who",
+                  "title": "Buyer"
+                },
+                {
+                  "field": "v",
+                  "title": "Electric, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.t === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 14,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cars-by-fuel",
+      "title": "Denmark went from 156,000 new petrol cars in 2019 to 24,000 in 2026",
+      "description": "New cars per year by fuel, households and companies together, in thousands. 2026 covers January to November.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.buyer === 'all'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.electric)/1000",
+            "as": "Electric"
+          },
+          {
+            "calculate": "toNumber(datum.plug_in_hybrid)/1000",
+            "as": "Plug-in hybrid"
+          },
+          {
+            "calculate": "toNumber(datum.petrol)/1000",
+            "as": "Petrol"
+          },
+          {
+            "calculate": "toNumber(datum.diesel)/1000",
+            "as": "Diesel"
+          },
+          {
+            "fold": [
+              "Electric",
+              "Plug-in hybrid",
+              "Petrol",
+              "Diesel"
+            ],
+            "as": [
+              "fuel",
+              "n"
+            ]
+          },
+          {
+            "calculate": "indexof(['Electric','Plug-in hybrid','Petrol','Diesel'], datum.fuel)",
+            "as": "o"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "stack": "zero",
+            "title": "New cars, thousands"
+          },
+          "color": {
+            "field": "fuel",
+            "type": "nominal",
+            "title": null,
+            "legend": {
+              "orient": "top",
+              "labelFontSize": 13
+            },
+            "scale": {
+              "domain": [
+                "Electric",
+                "Plug-in hybrid",
+                "Petrol",
+                "Diesel"
+              ],
+              "range": [
+                "#2563eb",
+                "#93b4f5",
+                "#8b919d",
+                "#374151"
+              ]
+            }
+          },
+          "order": {
+            "field": "o",
+            "type": "quantitative"
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Year"
+            },
+            {
+              "field": "fuel",
+              "title": "Fuel"
+            },
+            {
+              "field": "n",
+              "title": "New cars, thousands",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

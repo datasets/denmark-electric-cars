@@ -1,0 +1,19 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "tableUpdated": "2026-12-10T08:00:00",
+  "files": [
+    {
+      "name": "national.csv",
+      "url": "https://api.statbank.dk/v1/data/BIL53/CSV?lang=en&valuePresentation=Code&OMR%C3%85DE=000&BILTYPE=4000101002&BRUG=*&DRIV=*&Tid=*",
+      "bytes": 146978,
+      "sha256": "ecbf152ac32689fc606ea63c0fb11d1f02be078357458d7f38002201ad35b7ca"
+    },
+    {
+      "name": "municipalities.csv",
+      "url": "https://api.statbank.dk/v1/data/BIL53/CSV?lang=en&valuePresentation=Code&OMR%C3%85DE=*&BILTYPE=4000101002&BRUG=1000,1100&DRIV=20200,20225&Tid=*",
+      "bytes": 1907707,
+      "sha256": "f03fee73f52b6f1c49ceb26495a2face764e812313e3cc06b2716bee3a0ddf8e"
+    }
+  ]
+}
