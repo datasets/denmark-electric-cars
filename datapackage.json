@@ -351,15 +351,10 @@
               "format": "d",
               "values": [
                 2018,
-                2019,
                 2020,
-                2021,
                 2022,
-                2023,
                 2024,
-                2025,
-                2026,
-                2027
+                2026
               ],
               "grid": false
             },
@@ -367,7 +362,7 @@
               "nice": false,
               "zero": false,
               "domainMin": 2018,
-              "domainMax": 2028.4
+              "domainMax": 2026.95
             }
           },
           "y": {
